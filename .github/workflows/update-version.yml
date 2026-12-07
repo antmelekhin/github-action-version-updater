@@ -56,5 +56,3 @@ jobs:
             --version-keyname ${{ inputs.json_version_keyname }} \
             --description-keyname ${{ inputs.json_description_keyname }} \
             $TARGET_ARGS
-        env:
-          GITHUB_TOKEN: ${{ secrets.GH_TOKEN }}
