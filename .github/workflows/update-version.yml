@@ -33,6 +33,13 @@ jobs:
       - name: 'Checkout the codebase'
         uses: 'actions/checkout@v7'
 
+      - name: 'Checkout the codebase'
+        uses: 'actions/checkout@v7'
+        with:
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
+          path: '.github/actions/updater'
+
       - name: 'Set up Python 3'
         uses: 'actions/setup-python@v7'
         with:
@@ -40,7 +47,7 @@ jobs:
 
       - name: 'Install dependencies'
         run: |
-          pip3 install --no-cache-dir -r requirements.txt
+          pip3 install --no-cache-dir -r .github/actions/updater/requirements.txt
 
       - name: 'Update version'
         run: |
