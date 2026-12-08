@@ -56,7 +56,7 @@ jobs:
             TARGET_ARGS="$TARGET_ARGS --target $target"
           done
 
-          python3 main.py \
+          python3 .github/actions/updater/main.py \
             --app ${{ inputs.app_name }} \
             --url ${{ inputs.json_url }} \
             --filter ${{ inputs.json_filter }} \
