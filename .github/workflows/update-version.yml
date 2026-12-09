@@ -58,7 +58,7 @@ jobs:
             TARGET_ARGS="$TARGET_ARGS --target $target"
           done
 
-          echo TARGET_ARGS
+          echo $TARGET_ARGS
 
           # python3 .github/actions/updater/main.py \
           #   --app ${{ inputs.app_name }} \
