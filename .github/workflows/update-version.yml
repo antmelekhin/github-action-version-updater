@@ -50,9 +50,11 @@ jobs:
           pip3 install --no-cache-dir -r .github/actions/updater/requirements.txt
 
       - name: 'Update version'
+        env:
+          INPUT_TARGETS: ${{ inputs.targets }}
         run: |
           TARGET_ARGS=""
-          for target in ${{ inputs.targets }}; do
+          for target in $INPUT_TARGETS; do
             TARGET_ARGS="$TARGET_ARGS --target $target"
           done
 
