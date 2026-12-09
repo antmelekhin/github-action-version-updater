@@ -58,10 +58,12 @@ jobs:
             TARGET_ARGS+="$TARGET_ARGS --target $target"
           done
 
-          python3 .github/actions/updater/main.py \
-            --app ${{ inputs.app_name }} \
-            --url ${{ inputs.json_url }} \
-            --filter ${{ inputs.json_filter }} \
-            --version-keyname ${{ inputs.json_version_keyname }} \
-            --description-keyname ${{ inputs.json_description_keyname }} \
-            "${TARGET_ARGS[@]}"
+          echo "${TARGET_ARGS[@]}"
+
+          # python3 .github/actions/updater/main.py \
+          #   --app ${{ inputs.app_name }} \
+          #   --url ${{ inputs.json_url }} \
+          #   --filter ${{ inputs.json_filter }} \
+          #   --version-keyname ${{ inputs.json_version_keyname }} \
+          #   --description-keyname ${{ inputs.json_description_keyname }} \
+          #   "${TARGET_ARGS[@]}"
