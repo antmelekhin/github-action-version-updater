@@ -50,15 +50,13 @@ jobs:
           pip3 install --no-cache-dir -r .github/actions/updater/requirements.txt
 
       - name: 'Update version'
-        env:
-          INPUT_TARGETS: ${{ inputs.targets }}
         run: |
-          TARGET_ARGS=()
-          for target in $INPUT_TARGETS; do
-            TARGET_ARGS+="$TARGET_ARGS --target $target"
+          TARGET_ARGS=""
+          for target in ${{ inputs.targets }}; do
+            TARGET_ARGS="$TARGET_ARGS --target $target"
           done
 
-          echo "${TARGET_ARGS[@]}"
+          echo TARGET_ARGS
 
           # python3 .github/actions/updater/main.py \
           #   --app ${{ inputs.app_name }} \
@@ -66,4 +64,4 @@ jobs:
           #   --filter ${{ inputs.json_filter }} \
           #   --version-keyname ${{ inputs.json_version_keyname }} \
           #   --description-keyname ${{ inputs.json_description_keyname }} \
-          #   "${TARGET_ARGS[@]}"
+          #   $TARGET_ARGS
