@@ -64,9 +64,9 @@ jobs:
           done
 
           python3 .github/actions/updater/main.py \
-            --app $INPUT_APP_NAME \
-            --url $INPUT_JSON_URL \
-            --filter $INPUT_JSON_FILTER \
-            --version-keyname $INPUT_VERSION_KEYNAME \
-            --description-keyname $INPUT_DESCRIPTION_KEYNAME \
+            --app "$INPUT_APP_NAME" \
+            --url "$INPUT_JSON_URL" \
+            --filter "$INPUT_JSON_FILTER" \
+            --version-keyname "$INPUT_VERSION_KEYNAME" \
+            --description-keyname "$INPUT_DESCRIPTION_KEYNAME" \
             $TARGET_ARGS
