@@ -51,6 +51,11 @@ jobs:
 
       - name: 'Update version'
         env:
+          INPUT_APP_NAME: ${{ inputs.app_name }}
+          INPUT_JSON_URL: ${{ inputs.json_url }}
+          INPUT_JSON_FILTER: ${{ inputs.json_filter }}
+          INPUT_VERSION_KEYNAME: ${{ inputs.json_version_keyname }}
+          INPUT_DESCRIPTION_KEYNAME: ${{ inputs.json_description_keyname }}
           INPUT_TARGETS: ${{ inputs.targets }}
         run: |
           TARGET_ARGS=""
@@ -59,9 +64,9 @@ jobs:
           done
 
           python3 .github/actions/updater/main.py \
-            --app ${{ inputs.app_name }} \
-            --url ${{ inputs.json_url }} \
-            --filter ${{ inputs.json_filter }} \
-            --version-keyname ${{ inputs.json_version_keyname }} \
-            --description-keyname ${{ inputs.json_description_keyname }} \
+            --app $INPUT_APP_NAME \
+            --url $INPUT_JSON_URL \
+            --filter $INPUT_JSON_FILTER \
+            --version-keyname $INPUT_VERSION_KEYNAME \
+            --description-keyname $INPUT_DESCRIPTION_KEYNAME \
             $TARGET_ARGS
