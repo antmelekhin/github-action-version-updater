@@ -1,4 +1,4 @@
-from pkg.json import get_json_by_max_version
+from pkg.parse_json import get_json_by_max_version
 from pkg.pr import post_pr
 from pkg.yaml import update_version
 

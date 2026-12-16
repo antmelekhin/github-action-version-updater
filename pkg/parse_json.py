@@ -17,6 +17,16 @@ def get_json_by_max_version(url: str, version_keyname: str, filter: str = None):
     items = ensure_list(data=json)
 
     if filter:
-        items = jmespath.search(filter, items)
+        items = jmespath.search(expression=filter, data=items)
 
-    return max(items, key=lambda item: Version(jmespath.search(version_keyname, item)))  # pyright: ignore[reportUnknownLambdaType]
+    if not items:
+        raise ValueError(
+            f"No matching items found at {url!r} (filter={filter!r})"
+        )
+
+    return max(
+        items,
+        key=lambda item: Version(   # pyright: ignore[reportUnknownLambdaType]
+            version=jmespath.search(expression=version_keyname, data=item)
+        )
+    )
