@@ -13,8 +13,8 @@ def ensure_list(data):  # pyright: ignore[reportUnknownParameterType, reportMiss
         return [data]
 
 def get_json_by_max_version(url: str, version_keyname: str, filter: str = None):  # pyright: ignore[reportUnknownParameterType]
-    json = get_json(url)
-    items = ensure_list(data=json)
+    data = get_json(url)
+    items = ensure_list(data=data)
 
     if filter:
         items = jmespath.search(expression=filter, data=items)

@@ -21,6 +21,9 @@ on:
       targets:
         required: true
         type: 'string'
+    secrets:
+      GH_TOKEN:
+        required: true
 
 jobs:
   update-version:
@@ -51,6 +54,7 @@ jobs:
 
       - name: 'Update version'
         env:
+          GITHUB_TOKEN: ${{ secrets.GH_TOKEN }}
           INPUT_APP_NAME: ${{ inputs.app_name }}
           INPUT_JSON_URL: ${{ inputs.json_url }}
           INPUT_JSON_FILTER: ${{ inputs.json_filter }}
