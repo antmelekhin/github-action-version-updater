@@ -83,7 +83,7 @@ def main():
         repo_name = repo_url.replace('git@github.com:', '').replace('.git', '')
 
     update_branch = f'update-to-{latest_version}'
-    update_commit = f'fix(version): confluence updated to `{latest_version}` release'
+    update_commit = f'fix(version): {app} updated to `{latest_version}` version'
 
     # GitHub headers
     headers = {
