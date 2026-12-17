@@ -1,11 +1,13 @@
 import requests
 
 def get_pr(repo_name: str, branch: str, headers: dict[str, str]):
+    owner = repo_name.split(sep='/')[0]
+
     response = requests.get(
         f'https://api.github.com/repos/{repo_name}/pulls',
         headers=headers,
         params={
-            'head': branch,
+            'head': f'{owner}:{branch}',
             'base': 'main',
             'state': 'open',
         },
