@@ -26,7 +26,7 @@ def get_json_by_max_version(url: str, version_keyname: str, filter: str = None):
 
     return max(
         items,
-        key=lambda item: Version(   # pyright: ignore[reportUnknownLambdaType]
+        key=lambda item: Version(  # pyright: ignore[reportUnknownLambdaType]
             version=jmespath.search(expression=version_keyname, data=item)
         )
     )
