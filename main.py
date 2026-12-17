@@ -110,7 +110,12 @@ def main():
             sys.exit(1)
 
         # Add files
-        repo.index.add(items=['defaults/main.yml', 'meta/argument_specs.yml'])
+
+        files_to_add = list(dict.fromkeys(
+            update['filename'] for update in updates
+        ))
+
+        repo.index.add(items=files_to_add)
         repo.index.commit(message=update_commit)
 
         print(f'{GREEN}Pushing to {update_branch} branch.{NO_COLOR}')
