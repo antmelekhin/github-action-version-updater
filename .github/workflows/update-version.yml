@@ -15,7 +15,7 @@ on:
       json_version_keyname:
           required: true
           type: 'string'
-      json_description_keyname:
+      json_changelog_keyname:
           required: true
           type: 'string'
       targets:
@@ -59,7 +59,7 @@ jobs:
           INPUT_JSON_URL: ${{ inputs.json_url }}
           INPUT_JSON_FILTER: ${{ inputs.json_filter }}
           INPUT_VERSION_KEYNAME: ${{ inputs.json_version_keyname }}
-          INPUT_DESCRIPTION_KEYNAME: ${{ inputs.json_description_keyname }}
+          INPUT_CHANGELOG_KEYNAME: ${{ inputs.json_changelog_keyname }}
           INPUT_TARGETS: ${{ inputs.targets }}
         run: |
           TARGET_ARGS=""
@@ -72,5 +72,5 @@ jobs:
             --url "$INPUT_JSON_URL" \
             --filter "$INPUT_JSON_FILTER" \
             --version-keyname "$INPUT_VERSION_KEYNAME" \
-            --description-keyname "$INPUT_DESCRIPTION_KEYNAME" \
+            --changelog-keyname "$INPUT_CHANGELOG_KEYNAME" \
             $TARGET_ARGS

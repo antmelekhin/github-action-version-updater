@@ -23,7 +23,7 @@ def main():
     parser.add_argument('--url', required=True)
     parser.add_argument('--filter', required=False)
     parser.add_argument('--version-keyname', required=True)
-    parser.add_argument('--description-keyname', required=True)
+    parser.add_argument('--changelog-keyname', required=True)
     parser.add_argument(
         '--target',
         action='append',
@@ -38,7 +38,7 @@ def main():
     json_by_max_version = get_json_by_max_version(args.url, args.version_keyname, args.filter)
 
     latest_version = json_by_max_version[args.version_keyname].lstrip('v')
-    description = json_by_max_version[args.description_keyname]
+    changelog = json_by_max_version[args.changelog_keyname]
 
     updates = []
 
@@ -134,6 +134,12 @@ def main():
             sys.exit(1)
     else:
         print(f'{YELLOW}Branch is already on remote.{NO_COLOR}')
+
+    description = (
+        f'The upstream {app} have released a new version: **{latest_version}**!\n\n'
+        f'{changelog}\n'
+        'This automated PR updates the repository to use the new version.'
+    )
 
     post_pr(
         repo_name=repo_name,
