@@ -58,14 +58,22 @@ def main():
 
         if status == 'updated':
             print(f'{GREEN}{app}: updating {current} → {latest_version} in {filename}{NO_COLOR}')
+
         elif status == 'newer':
             print(f'{YELLOW}{app}: current version ({current}) is newer than latest ({latest_version}) in {filename}{NO_COLOR}')
+            sys.exit(0)
+
         elif status == 'equal':
             print(f'{GREEN}{app}: newest version ({current}) is already used in {filename}.{NO_COLOR}')
+            sys.exit(0)
+
         elif status == 'file_not_found':
             print(f'{RED}{app}: file {filename} not found.{NO_COLOR}')
+            sys.exit(1)
+
         elif status == 'key_not_found':
             print(f'{RED}{app}: key {keyname} not found in {filename}.{NO_COLOR}')
+            sys.exit(1)
 
     # Repository init
     try:
