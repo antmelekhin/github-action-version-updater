@@ -82,8 +82,9 @@ def main():
     else:
         repo_name = repo_url.replace('git@github.com:', '').replace('.git', '')
 
+    app_slug = '_'.join(app.lower().split())
     update_branch = f'update-to-{latest_version}'
-    update_commit = f'fix(version): {app} updated to `{latest_version}` version'
+    update_commit = f'fix(version): {app_slug} updated to `{latest_version}` version'
 
     # GitHub headers
     headers = {
