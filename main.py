@@ -1,4 +1,4 @@
-from pkg.json import get_json_by_max_version
+from pkg.parse_json import get_json_by_max_version
 from pkg.pr import post_pr
 from pkg.yaml import update_version
 
@@ -23,7 +23,7 @@ def main():
     parser.add_argument('--url', required=True)
     parser.add_argument('--filter', required=False)
     parser.add_argument('--version-keyname', required=True)
-    parser.add_argument('--description-keyname', required=True)
+    parser.add_argument('--changelog-keyname', required=True)
     parser.add_argument(
         '--target',
         action='append',
@@ -38,7 +38,7 @@ def main():
     json_by_max_version = get_json_by_max_version(args.url, args.version_keyname, args.filter)
 
     latest_version = json_by_max_version[args.version_keyname].lstrip('v')
-    description = json_by_max_version[args.description_keyname]
+    changelog = json_by_max_version[args.changelog_keyname]
 
     updates = []
 
@@ -82,8 +82,9 @@ def main():
     else:
         repo_name = repo_url.replace('git@github.com:', '').replace('.git', '')
 
+    app_slug = '_'.join(app.lower().split())
     update_branch = f'update-to-{latest_version}'
-    update_commit = f'fix(version): confluence updated to `{latest_version}` release'
+    update_commit = f'fix(version): {app_slug} updated to `{latest_version}` version'
 
     # GitHub headers
     headers = {
@@ -110,7 +111,12 @@ def main():
             sys.exit(1)
 
         # Add files
-        repo.index.add(items=['defaults/main.yml', 'meta/argument_specs.yml'])
+
+        files_to_add = list(dict.fromkeys(
+            update['filename'] for update in updates
+        ))
+
+        repo.index.add(items=files_to_add)
         repo.index.commit(message=update_commit)
 
         print(f'{GREEN}Pushing to {update_branch} branch.{NO_COLOR}')
@@ -129,6 +135,12 @@ def main():
             sys.exit(1)
     else:
         print(f'{YELLOW}Branch is already on remote.{NO_COLOR}')
+
+    description = (
+        f'The upstream {app} have released a new version: **{latest_version}**!\n\n'
+        f'{changelog}\n'
+        'This automated PR updates the repository to use the new version.'
+    )
 
     post_pr(
         repo_name=repo_name,

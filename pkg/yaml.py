@@ -7,7 +7,7 @@ yaml.indent(sequence=4, offset=2)
 yaml.preserve_quotes = True
 yaml.width = 4096
 
-def update_version(filename: str, keyname: str, latest_version: str):  # pyright: ignore[reportUnknownParameterType]
+def update_version(filename: str, keyname: str, latest_version: str):
     try:
         with open(file=filename, mode='r') as f:
             data = yaml.load(stream=f)
